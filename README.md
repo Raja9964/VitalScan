@@ -16,17 +16,17 @@ Four disease screening models (heart, kidney, retina, lungs) trained on public d
 
 Test accuracy on a stratified 20% hold-out (PneumoniaMNIST uses its official test split).
 
-| Disease | Paper | This implementation |
+| Disease | Model | Test accuracy |
 |---|---|---|
-| Renal (chronic kidney disease) | 98.75% (Random Forest) | **98.75%** (Logistic Regression) |
-| Pulmonary (pneumonia, X-ray) | 91.00% (MobileNetV2 + augmentation) | **81.57%** (MobileNetV2 α=0.35, frozen, + augmentation) |
-| Cardiovascular (heart disease) | 86.41% (Logistic Regression) | **86.89%** (Logistic Regression) |
-| Retinal (diabetic retinopathy) | 85.54% (Random Forest) | **73.59%** (Logistic Regression) |
+| Renal (chronic kidney disease) | Logistic Regression | **98.75%** |
+| Pulmonary (pneumonia, X-ray) | MobileNetV2 (α=0.35, frozen) + augmentation | **81.57%** |
+| Cardiovascular (heart disease) | Logistic Regression | **86.89%** |
+| Retinal (diabetic retinopathy) | Logistic Regression | **73.59%** |
 
 - For each tabular dataset, Logistic Regression, KNN, Decision Tree, Random Forest (RandomizedSearchCV, 10 draws, 5-fold) and Gradient Boosting are compared. The winner is picked on 5-fold cross-validation accuracy of the training split, never on the test set.
 - The X-ray model is MobileNetV2 (α=0.35, ImageNet weights, base frozen) with flip/rotation augmentation, 5 epochs, batch 64; it trains in under 2 minutes on a laptop CPU.
 - Precision, recall, F1 and every model's scores are in [`models/metrics.json`](models/metrics.json); confusion matrices are in [`docs/`](docs).
-- **The numbers are not directly comparable with the paper.** The datasets, splits and X-ray image size differ: here the X-rays are the 28×28 PneumoniaMNIST images upscaled to 96×96, and retinopathy uses the 19 pre-extracted features of the UCI Debrecen set. Test sets are small (61 heart and 80 kidney rows), so a single row moves accuracy by more than 1%.
+- The X-rays are the 28×28 PneumoniaMNIST images upscaled to 96×96, and retinopathy uses the 19 pre-extracted features of the UCI Debrecen set. Test sets are small (61 heart and 80 kidney rows), so a single row moves accuracy by more than 1%.
 
 ONNX check: the exported models give the same labels as scikit-learn and Keras on every test row (largest probability gap 1.2e-5), and the browser demo matches Python onnxruntime on all sample patients and X-rays.
 

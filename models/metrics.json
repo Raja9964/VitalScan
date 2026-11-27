@@ -1,0 +1,164 @@
+{
+  "heart": {
+    "best": "Logistic Regression",
+    "test_rows": 61,
+    "cv_accuracy": 0.8345,
+    "accuracy": 0.8689,
+    "precision": 0.8125,
+    "recall": 0.9286,
+    "f1": 0.8667,
+    "onnx": {
+      "label_match": 1.0,
+      "max_prob_diff": 8.80905625111339e-08
+    },
+    "models": {
+      "Logistic Regression": {
+        "cv_accuracy": 0.8345,
+        "accuracy": 0.8689,
+        "precision": 0.8125,
+        "recall": 0.9286,
+        "f1": 0.8667
+      },
+      "KNN": {
+        "cv_accuracy": 0.8057,
+        "accuracy": 0.918,
+        "precision": 0.871,
+        "recall": 0.9643,
+        "f1": 0.9153
+      },
+      "Decision Tree": {
+        "cv_accuracy": 0.7434,
+        "accuracy": 0.7869,
+        "precision": 0.7273,
+        "recall": 0.8571,
+        "f1": 0.7869
+      },
+      "Random Forest": {
+        "cv_accuracy": 0.8181,
+        "accuracy": 0.8852,
+        "precision": 0.8182,
+        "recall": 0.9643,
+        "f1": 0.8852
+      },
+      "Gradient Boosting": {
+        "cv_accuracy": 0.7931,
+        "accuracy": 0.9016,
+        "precision": 0.8438,
+        "recall": 0.9643,
+        "f1": 0.9
+      }
+    }
+  },
+  "kidney": {
+    "best": "Logistic Regression",
+    "test_rows": 80,
+    "cv_accuracy": 0.9938,
+    "accuracy": 0.9875,
+    "precision": 1.0,
+    "recall": 0.98,
+    "f1": 0.9899,
+    "onnx": {
+      "label_match": 1.0,
+      "max_prob_diff": 1.1920928955078125e-07
+    },
+    "models": {
+      "Logistic Regression": {
+        "cv_accuracy": 0.9938,
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.9899
+      },
+      "KNN": {
+        "cv_accuracy": 0.9563,
+        "accuracy": 0.9625,
+        "precision": 1.0,
+        "recall": 0.94,
+        "f1": 0.9691
+      },
+      "Decision Tree": {
+        "cv_accuracy": 0.9781,
+        "accuracy": 0.975,
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98
+      },
+      "Random Forest": {
+        "cv_accuracy": 0.9875,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Gradient Boosting": {
+        "cv_accuracy": 0.9906,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "retinopathy": {
+    "best": "Logistic Regression",
+    "test_rows": 231,
+    "cv_accuracy": 0.7196,
+    "accuracy": 0.7359,
+    "precision": 0.8444,
+    "recall": 0.6179,
+    "f1": 0.7136,
+    "onnx": {
+      "label_match": 1.0,
+      "max_prob_diff": 3.2782554626464844e-07
+    },
+    "models": {
+      "Logistic Regression": {
+        "cv_accuracy": 0.7196,
+        "accuracy": 0.7359,
+        "precision": 0.8444,
+        "recall": 0.6179,
+        "f1": 0.7136
+      },
+      "KNN": {
+        "cv_accuracy": 0.6207,
+        "accuracy": 0.6407,
+        "precision": 0.6961,
+        "recall": 0.5772,
+        "f1": 0.6311
+      },
+      "Decision Tree": {
+        "cv_accuracy": 0.6207,
+        "accuracy": 0.5931,
+        "precision": 0.616,
+        "recall": 0.626,
+        "f1": 0.621
+      },
+      "Random Forest": {
+        "cv_accuracy": 0.6804,
+        "accuracy": 0.697,
+        "precision": 0.7477,
+        "recall": 0.6504,
+        "f1": 0.6957
+      },
+      "Gradient Boosting": {
+        "cv_accuracy": 0.6663,
+        "accuracy": 0.6623,
+        "precision": 0.7027,
+        "recall": 0.6341,
+        "f1": 0.6667
+      }
+    }
+  },
+  "pneumonia": {
+    "best": "MobileNetV2 (alpha 0.35, frozen) + augmentation",
+    "test_rows": 624,
+    "accuracy": 0.8157,
+    "precision": 0.8313,
+    "recall": 0.8846,
+    "f1": 0.8571,
+    "onnx": {
+      "label_match": 1.0,
+      "max_prob_diff": 1.1831521987915039e-05
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# environments
+.venv/
+venv/
+.env
+.env.*
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# data and training outputs
+data/
+models/*.joblib
+models/*.keras
+models/*.h5
+*.h5
+*.keras
+checkpoints/
+
+# demo build
+site/models/
+node_modules/
+package-lock.json
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

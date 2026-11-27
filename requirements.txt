@@ -1,0 +1,15 @@
+# app and tests
+numpy
+pandas
+onnxruntime
+flask
+pillow
+pytest
+ruff
+# training and export
+scikit-learn
+matplotlib
+skl2onnx
+onnx
+tensorflow==2.21.0
+tf2onnx==1.17.0

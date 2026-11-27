@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitalScan</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .note { background: #fff4d6; border: 1px solid #e8c766; padding: 10px 14px; border-radius: 8px; }
+  section { background: #fff; border-radius: 10px; padding: 16px; margin: 16px 0; box-shadow: 0 1px 3px #0001; }
+  h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 12px; }
+  label { font-size: .8rem; display: flex; flex-direction: column; gap: 2px; }
+  input, select { padding: 5px; font: inherit; }
+  button { padding: 7px 12px; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; cursor: pointer; margin: 8px 6px 0 0; }
+  button.alt { background: #e6ebf1; color: #1d2733; }
+  .out { margin-top: 10px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>VitalScan</h1>
+  <p class="note"><strong>Educational project, not medical advice.</strong> Models trained on small public datasets.</p>
+
+  {% for key, info in schema.items() %}
+  <section>
+    <h2>{{ info.organ }}: {{ info.title }}</h2>
+    {% for s in samples[key] %}
+    <button type="button" class="alt" onclick='fill("{{ key }}", {{ s.features | tojson }})'>Sample patient {{ loop.index }}</button>
+    {% endfor %}
+    <form id="form-{{ key }}" onsubmit="send(event, '{{ key }}')">
+      <div class="grid">
+      {% for f in info.features %}
+        <label>{{ f.label }}{% if f.unit %} ({{ f.unit }}){% endif %}
+          {% if f.input == "select" %}
+          <select name="{{ f.name }}"><option value="">unknown</option>
+            {% for o in f.options %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}
+          </select>
+          {% else %}
+          <input type="number" name="{{ f.name }}" step="any" placeholder="unknown">
+          {% endif %}
+        </label>
+      {% endfor %}
+      </div>
+      <button>Predict</button>
+      <div class="out" id="out-{{ key }}"></div>
+    </form>
+  </section>
+  {% endfor %}
+
+  <section>
+    <h2>Pulmonary: Pneumonia (chest X-ray)</h2>
+    <form onsubmit="sendXray(event)">
+      <input type="file" name="image" accept="image/*" required>
+      <button>Predict</button>
+      <div class="out" id="out-xray"></div>
+    </form>
+  </section>
+</main>
+<script>
+function fill(key, values) {
+  const form = document.getElementById("form-" + key);
+  [...form.elements].filter(el => el.name).forEach((el, i) => {
+    const v = values[i];
+    if (el.tagName === "SELECT") {
+      const match = [...el.options].find(o => o.value !== "" && Math.abs(o.value - v) < 1e-6);
+      el.value = match ? match.value : "";
+    } else {
+      el.value = v;
+    }
+  });
+}
+function show(id, data) {
+  document.getElementById(id).textContent = data.error ? data.error
+    : `${data.message} (probability ${(data.probability * 100).toFixed(1)}%)`;
+}
+async function send(event, key) {
+  event.preventDefault();
+  const features = [...event.target.elements].filter(el => el.name)
+    .map(el => el.value === "" ? null : Number(el.value));
+  const res = await fetch("/api/predict/" + key, {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({features})
+  });
+  show("out-" + key, await res.json());
+}
+async function sendXray(event) {
+  event.preventDefault();
+  const res = await fetch("/api/xray", {method: "POST", body: new FormData(event.target)});
+  show("out-xray", await res.json());
+}
+</script>
+</body>
+</html>

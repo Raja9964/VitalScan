@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitalScan - Multi-disease screening demo</title>
+<meta name="description" content="Heart, kidney, retinopathy and pneumonia screening models running in your browser with ONNX Runtime Web.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>VitalScan</h1>
+    <p class="pitch">Four disease screening models from one study, running entirely in your browser.</p>
+    <p class="links">
+      <a href="https://github.com/Raja9964/VitalScan">Source on GitHub</a> ·
+      <a href="https://ieeexplore.ieee.org/document/11188016">IEEE ICISC 2025 paper</a>
+    </p>
+  </div>
+</header>
+
+<div class="banner" role="note">
+  <strong>Educational project, not medical advice.</strong>
+  Models are trained on small public datasets and must not be used for diagnosis.
+</div>
+
+<main class="wrap">
+  <p id="status" class="status">Loading models...</p>
+  <div id="cards" class="cards"></div>
+
+  <section class="card" id="card-pneumonia">
+    <div class="card-head">
+      <span class="tag">Pulmonary</span>
+      <h2>Pneumonia (chest X-ray)</h2>
+    </div>
+    <p class="hint">Pick a sample X-ray or upload your own image. It is converted to 28x28 greyscale, like the training data.</p>
+    <div id="xray-samples" class="thumbs"></div>
+    <label class="upload">Upload an X-ray <input type="file" id="xray-file" accept="image/*"></label>
+    <div class="result" id="result-pneumonia"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Simplified implementation of the method from the IEEE ICISC 2025 paper
+    "Multi-Disease Detection Using Hybrid Models and Transfer Learning: Cardiovascular, Pulmonary, Retinal and Renal"
+    (<a href="https://doi.org/10.1109/ICISC65841.2025.11188016">DOI 10.1109/ICISC65841.2025.11188016</a>).</p>
+  <p>Data: UCI Heart Disease (Cleveland), UCI Chronic Kidney Disease, UCI Diabetic Retinopathy Debrecen
+    (all CC BY 4.0). Sample X-rays are from the PneumoniaMNIST test split, MedMNIST v2
+    (Yang et al., 2023), derived from Kermany et al. (2018), CC BY 4.0.</p>
+</footer>
+
+<canvas id="canvas" width="28" height="28" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>

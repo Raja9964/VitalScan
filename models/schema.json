@@ -1,0 +1,874 @@
+{
+ "heart": {
+  "title": "Heart disease",
+  "organ": "Cardiovascular",
+  "positive": "Heart disease likely",
+  "negative": "No heart disease detected",
+  "features": [
+   {
+    "name": "age",
+    "label": "Age",
+    "unit": "years",
+    "kind": "num",
+    "input": "number",
+    "min": 18,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "sex",
+    "label": "Sex",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Female"
+     },
+     {
+      "value": 1,
+      "label": "Male"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "cp",
+    "label": "Chest pain type",
+    "unit": "",
+    "kind": "cat",
+    "input": "select",
+    "options": [
+     {
+      "value": 1,
+      "label": "Typical angina"
+     },
+     {
+      "value": 2,
+      "label": "Atypical angina"
+     },
+     {
+      "value": 3,
+      "label": "Non-anginal pain"
+     },
+     {
+      "value": 4,
+      "label": "Asymptomatic"
+     }
+    ],
+    "min": 1,
+    "max": 4
+   },
+   {
+    "name": "trestbps",
+    "label": "Resting blood pressure",
+    "unit": "mm Hg",
+    "kind": "num",
+    "input": "number",
+    "min": 80,
+    "max": 220,
+    "step": 1
+   },
+   {
+    "name": "chol",
+    "label": "Serum cholesterol",
+    "unit": "mg/dl",
+    "kind": "num",
+    "input": "number",
+    "min": 100,
+    "max": 600,
+    "step": 1
+   },
+   {
+    "name": "fbs",
+    "label": "Fasting blood sugar > 120 mg/dl",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "restecg",
+    "label": "Resting ECG",
+    "unit": "",
+    "kind": "cat",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Normal"
+     },
+     {
+      "value": 1,
+      "label": "ST-T wave abnormality"
+     },
+     {
+      "value": 2,
+      "label": "Left ventricular hypertrophy"
+     }
+    ],
+    "min": 0,
+    "max": 2
+   },
+   {
+    "name": "thalach",
+    "label": "Max heart rate achieved",
+    "unit": "bpm",
+    "kind": "num",
+    "input": "number",
+    "min": 60,
+    "max": 220,
+    "step": 1
+   },
+   {
+    "name": "exang",
+    "label": "Exercise-induced angina",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "oldpeak",
+    "label": "ST depression after exercise",
+    "unit": "mm",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 7,
+    "step": 0.1
+   },
+   {
+    "name": "slope",
+    "label": "Slope of peak exercise ST",
+    "unit": "",
+    "kind": "cat",
+    "input": "select",
+    "options": [
+     {
+      "value": 1,
+      "label": "Upsloping"
+     },
+     {
+      "value": 2,
+      "label": "Flat"
+     },
+     {
+      "value": 3,
+      "label": "Downsloping"
+     }
+    ],
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "ca",
+    "label": "Major vessels seen on fluoroscopy",
+    "unit": "",
+    "kind": "num",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "0"
+     },
+     {
+      "value": 1,
+      "label": "1"
+     },
+     {
+      "value": 2,
+      "label": "2"
+     },
+     {
+      "value": 3,
+      "label": "3"
+     }
+    ],
+    "min": 0,
+    "max": 3
+   },
+   {
+    "name": "thal",
+    "label": "Thallium stress test",
+    "unit": "",
+    "kind": "cat",
+    "input": "select",
+    "options": [
+     {
+      "value": 3,
+      "label": "Normal"
+     },
+     {
+      "value": 6,
+      "label": "Fixed defect"
+     },
+     {
+      "value": 7,
+      "label": "Reversible defect"
+     }
+    ],
+    "min": 3,
+    "max": 7
+   }
+  ]
+ },
+ "kidney": {
+  "title": "Chronic kidney disease",
+  "organ": "Renal",
+  "positive": "Chronic kidney disease likely",
+  "negative": "No chronic kidney disease detected",
+  "features": [
+   {
+    "name": "age",
+    "label": "Age",
+    "unit": "years",
+    "kind": "num",
+    "input": "number",
+    "min": 1,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bp",
+    "label": "Blood pressure (diastolic)",
+    "unit": "mm Hg",
+    "kind": "num",
+    "input": "number",
+    "min": 40,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "sg",
+    "label": "Urine specific gravity",
+    "unit": "",
+    "kind": "num",
+    "input": "select",
+    "options": [
+     {
+      "value": 1.005,
+      "label": "1.005"
+     },
+     {
+      "value": 1.01,
+      "label": "1.010"
+     },
+     {
+      "value": 1.015,
+      "label": "1.015"
+     },
+     {
+      "value": 1.02,
+      "label": "1.020"
+     },
+     {
+      "value": 1.025,
+      "label": "1.025"
+     }
+    ],
+    "min": 1.005,
+    "max": 1.025
+   },
+   {
+    "name": "al",
+    "label": "Albumin (urine dipstick)",
+    "unit": "",
+    "kind": "num",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "0"
+     },
+     {
+      "value": 1,
+      "label": "1"
+     },
+     {
+      "value": 2,
+      "label": "2"
+     },
+     {
+      "value": 3,
+      "label": "3"
+     },
+     {
+      "value": 4,
+      "label": "4"
+     },
+     {
+      "value": 5,
+      "label": "5"
+     }
+    ],
+    "min": 0,
+    "max": 5
+   },
+   {
+    "name": "su",
+    "label": "Sugar (urine dipstick)",
+    "unit": "",
+    "kind": "num",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "0"
+     },
+     {
+      "value": 1,
+      "label": "1"
+     },
+     {
+      "value": 2,
+      "label": "2"
+     },
+     {
+      "value": 3,
+      "label": "3"
+     },
+     {
+      "value": 4,
+      "label": "4"
+     },
+     {
+      "value": 5,
+      "label": "5"
+     }
+    ],
+    "min": 0,
+    "max": 5
+   },
+   {
+    "name": "rbc",
+    "label": "Red blood cells in urine",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Normal"
+     },
+     {
+      "value": 1,
+      "label": "Abnormal"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "pc",
+    "label": "Pus cells",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Normal"
+     },
+     {
+      "value": 1,
+      "label": "Abnormal"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "pcc",
+    "label": "Pus cell clumps",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Not present"
+     },
+     {
+      "value": 1,
+      "label": "Present"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "ba",
+    "label": "Bacteria",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Not present"
+     },
+     {
+      "value": 1,
+      "label": "Present"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "bgr",
+    "label": "Blood glucose (random)",
+    "unit": "mg/dl",
+    "kind": "num",
+    "input": "number",
+    "min": 20,
+    "max": 500,
+    "step": 1
+   },
+   {
+    "name": "bu",
+    "label": "Blood urea",
+    "unit": "mg/dl",
+    "kind": "num",
+    "input": "number",
+    "min": 1,
+    "max": 400,
+    "step": 1
+   },
+   {
+    "name": "sc",
+    "label": "Serum creatinine",
+    "unit": "mg/dl",
+    "kind": "num",
+    "input": "number",
+    "min": 0.1,
+    "max": 80,
+    "step": 0.1
+   },
+   {
+    "name": "sod",
+    "label": "Sodium",
+    "unit": "mEq/L",
+    "kind": "num",
+    "input": "number",
+    "min": 100,
+    "max": 170,
+    "step": 1
+   },
+   {
+    "name": "pot",
+    "label": "Potassium",
+    "unit": "mEq/L",
+    "kind": "num",
+    "input": "number",
+    "min": 2,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "hemo",
+    "label": "Haemoglobin",
+    "unit": "g/dl",
+    "kind": "num",
+    "input": "number",
+    "min": 3,
+    "max": 20,
+    "step": 0.1
+   },
+   {
+    "name": "pcv",
+    "label": "Packed cell volume",
+    "unit": "%",
+    "kind": "num",
+    "input": "number",
+    "min": 5,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "wbcc",
+    "label": "White blood cell count",
+    "unit": "cells/cumm",
+    "kind": "num",
+    "input": "number",
+    "min": 2000,
+    "max": 30000,
+    "step": 100
+   },
+   {
+    "name": "rbcc",
+    "label": "Red blood cell count",
+    "unit": "millions/cmm",
+    "kind": "num",
+    "input": "number",
+    "min": 2,
+    "max": 8,
+    "step": 0.1
+   },
+   {
+    "name": "htn",
+    "label": "Hypertension",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "dm",
+    "label": "Diabetes mellitus",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "cad",
+    "label": "Coronary artery disease",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "appet",
+    "label": "Appetite",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Good"
+     },
+     {
+      "value": 1,
+      "label": "Poor"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "pe",
+    "label": "Pedal oedema",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "ane",
+    "label": "Anaemia",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   }
+  ]
+ },
+ "retinopathy": {
+  "title": "Diabetic retinopathy",
+  "organ": "Retinal",
+  "positive": "Signs of diabetic retinopathy",
+  "negative": "No signs of diabetic retinopathy",
+  "features": [
+   {
+    "name": "quality",
+    "label": "Image quality",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Bad"
+     },
+     {
+      "value": 1,
+      "label": "Sufficient"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "prescreen",
+    "label": "Pre-screening: severe abnormality",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "No"
+     },
+     {
+      "value": 1,
+      "label": "Yes"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "ma1",
+    "label": "Microaneurysms found (confidence 0.5)",
+    "unit": "count",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 250,
+    "step": 1
+   },
+   {
+    "name": "ma2",
+    "label": "Microaneurysms found (confidence 0.6)",
+    "unit": "count",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 250,
+    "step": 1
+   },
+   {
+    "name": "ma3",
+    "label": "Microaneurysms found (confidence 0.7)",
+    "unit": "count",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 250,
+    "step": 1
+   },
+   {
+    "name": "ma4",
+    "label": "Microaneurysms found (confidence 0.8)",
+    "unit": "count",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 250,
+    "step": 1
+   },
+   {
+    "name": "ma5",
+    "label": "Microaneurysms found (confidence 0.9)",
+    "unit": "count",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 250,
+    "step": 1
+   },
+   {
+    "name": "ma6",
+    "label": "Microaneurysms found (confidence 1.0)",
+    "unit": "count",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 250,
+    "step": 1
+   },
+   {
+    "name": "ex1",
+    "label": "Exudates found (level 1)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex2",
+    "label": "Exudates found (level 2)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex3",
+    "label": "Exudates found (level 3)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex4",
+    "label": "Exudates found (level 4)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex5",
+    "label": "Exudates found (level 5)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex6",
+    "label": "Exudates found (level 6)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex7",
+    "label": "Exudates found (level 7)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "ex8",
+    "label": "Exudates found (level 8)",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 500,
+    "step": 1e-06
+   },
+   {
+    "name": "macula_od",
+    "label": "Macula to optic disc distance",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 1,
+    "step": 1e-06
+   },
+   {
+    "name": "od_diameter",
+    "label": "Optic disc diameter",
+    "unit": "normalised",
+    "kind": "num",
+    "input": "number",
+    "min": 0,
+    "max": 1,
+    "step": 1e-06
+   },
+   {
+    "name": "amfm",
+    "label": "AM/FM classifier result",
+    "unit": "",
+    "kind": "bin",
+    "input": "select",
+    "options": [
+     {
+      "value": 0,
+      "label": "Negative"
+     },
+     {
+      "value": 1,
+      "label": "Positive"
+     }
+    ],
+    "min": 0,
+    "max": 1
+   }
+  ]
+ }
+}
